@@ -7,9 +7,9 @@ public class PacmanSceneReader {
 
 	public static List<PacmanGameObject> readScene(String filepath) {
 		List<PacmanGameObject> objects = new ArrayList<>();
-		
+
 		BufferedReader reader;
-		
+
 		try {
 			reader = new BufferedReader(new FileReader(filepath));
 			String line = reader.readLine();
@@ -20,22 +20,22 @@ public class PacmanSceneReader {
 				row++;
 			}
 			reader.close();
-			
+
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
+
 		return objects;
 	}
-	
+
 	private static void parseLine(String line, int row, List<PacmanGameObject> objects) {
 		for (int col = 0; col < line.length(); col++)
 			PacmanSceneReader.parseChar(line.charAt(col), row, col, objects);
 	}
-	
+
 	private static void parseChar(char c, int row, int col, List<PacmanGameObject> objects) {
 		PacmanGridComponent location = new PacmanGridComponent(col, PacmanConstants.gridHeight - 1 - row);
-		
+
 		if (c == 'x')
 			objects.add(PacmanObjectFactory.spawnObstacle(location));
 		else if (c == 'P')
@@ -44,7 +44,7 @@ public class PacmanSceneReader {
 			objects.add(PacmanObjectFactory.spawnBonusDot(location));
 		else if (c == 'C')
 			objects.add(PacmanObjectFactory.spawnBonusCherry(location));
-		
+
 	};
 
 }

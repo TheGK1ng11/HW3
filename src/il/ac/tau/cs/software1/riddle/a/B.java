@@ -14,11 +14,11 @@ public class B {
 	private int getI() {
 		return i;
 	}
-	
-	public int getIPlus(){
-		return getI()+1;
+
+	public int getIPlus() {
+		return getI() + 1;
 	}
-	
+
 	public static void main(String[] args) {
 		int i = Integer.parseInt(args[0]);
 		B b = new B(i);

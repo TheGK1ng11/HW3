@@ -1,5 +1,9 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -8,20 +12,43 @@ public class CollectionsExercise {
 
 	/*
 	 * @pre: mapsList != null && mapsList.size() > 0
+	 * 
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
+		Map<Character, Integer> result = new HashMap<>();
+		// For every key: in how many dictionaries it is mapped to each string
+		Map<Character, Map<String, Integer>> counts = new HashMap<>();
+		for (Map<Character, Set<String>> dict : mapsList) {
+			for (Map.Entry<Character, Set<String>> entry : dict.entrySet()) {
+				Character key = entry.getKey();
+				result.putIfAbsent(key, 0);
+				Map<String, Integer> keyCounts = counts.computeIfAbsent(key, k -> new HashMap<>());
+				for (String s : entry.getValue()) {
+					int count = keyCounts.merge(s, 1, Integer::sum);
+					result.merge(key, count, Math::max);
+				}
+			}
+		}
+		return result;
 	}
 
 	/*
 	 * @pre: p is a prime number
+	 * 
 	 * @pre: the numbers in lst are not negative
+	 * 
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> result = new ArrayList<>(lst);
+		// Collections.sort is stable, so equal remainders keep their original order
+		Collections.sort(result, new Comparator<Integer>() {
+			@Override
+			public int compare(Integer a, Integer b) {
+				return Double.compare(Math.cos(a % p), Math.cos(b % p));
+			}
+		});
+		return result;
 	}
 }
